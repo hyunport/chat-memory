@@ -1,0 +1,15 @@
+[Unit]
+Description=BGE reranker server (127.0.0.1:8081)
+After=network-online.target
+
+[Service]
+User=<사용자>
+WorkingDirectory=~/reranker
+Environment=PATH=~/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/lib/wsl/lib
+Environment=HF_HUB_OFFLINE=1
+ExecStart=~/.local/bin/uv run -q --script ~/reranker/server.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

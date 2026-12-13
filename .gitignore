@@ -1,0 +1,6 @@
+.env
+raw/
+logs/
+*.sql.gz
+__pycache__/
+*.pyc

@@ -1,0 +1,18 @@
+# chat-memory DB (집 컴퓨터). 맥에서 Tailscale(100.x.x.x:5432)로 접속.
+# 외부 접속은 Windows 방화벽에서 맥 Tailscale IP만 허용.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: chat-memory-db
+    restart: unless-stopped
+    environment:            # .env 중 DB에 필요한 값만 넘김 (API 키는 넘기지 않음)
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
